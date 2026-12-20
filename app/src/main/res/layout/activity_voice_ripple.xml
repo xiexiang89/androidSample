@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/voice_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/voice_chat_bg"
+    tools:context=".VoiceRippleActivity">
+
+    <LinearLayout
+        android:id="@+id/voice_chat_page"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <FrameLayout
+            android:id="@+id/voice_chat_header"
+            android:layout_width="match_parent"
+            android:layout_height="56dp">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:layout_gravity="start|center_vertical"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="12dp">
+
+                <TextView
+                    android:id="@+id/voice_back"
+                    android:layout_width="30dp"
+                    android:layout_height="48dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:clickable="true"
+                    android:contentDescription="@string/voice_back"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="‹"
+                    android:textColor="@color/voice_chat_text"
+                    android:textSize="32sp" />
+
+                <TextView
+                    android:id="@+id/voice_badge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="2dp"
+                    android:background="@drawable/bg_voice_badge"
+                    android:paddingStart="8dp"
+                    android:paddingTop="3dp"
+                    android:paddingEnd="8dp"
+                    android:paddingBottom="3dp"
+                    android:text="@string/voice_chat_badge"
+                    android:textColor="@color/voice_chat_text"
+                    android:textSize="13sp" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/voice_title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:text="@string/voice_chat_title"
+                android:textColor="@color/voice_chat_text"
+                android:textSize="17sp" />
+
+            <TextView
+                android:id="@+id/voice_more"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_gravity="end|center_vertical"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:contentDescription="@string/voice_more"
+                android:focusable="true"
+                android:gravity="center"
+                android:text="···"
+                android:textColor="@color/voice_chat_text"
+                android:textSize="22sp" />
+        </FrameLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/voice_input_divider" />
+
+        <FrameLayout
+            android:id="@+id/voice_chat_list"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:background="@color/voice_chat_bg" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/voice_input_divider" />
+
+        <LinearLayout
+            android:id="@+id/voice_input_bar"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:background="@color/voice_input_bg"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp">
+
+            <ImageView
+                android:id="@+id/voice_keyboard"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/voice_keyboard"
+                android:padding="2dp"
+                android:src="@drawable/ic_voice_keyboard" />
+
+            <TextView
+                android:id="@+id/voice_hold_button"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_marginStart="8dp"
+                android:layout_marginEnd="8dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_voice_hold_pill"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:text="@string/voice_hold_to_talk"
+                android:textColor="@color/voice_chat_text"
+                android:textSize="15sp" />
+
+            <ImageView
+                android:id="@+id/voice_emoji"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:layout_marginEnd="4dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/voice_emoji"
+                android:padding="2dp"
+                android:src="@drawable/ic_voice_emoji" />
+
+            <ImageView
+                android:id="@+id/voice_plus"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/voice_plus"
+                android:padding="2dp"
+                android:src="@drawable/ic_voice_plus" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/voice_recording_overlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:alpha="0"
+        android:clickable="true"
+        android:focusable="true"
+        android:visibility="gone"
+        tools:visibility="visible">
+
+        <View
+            android:id="@+id/voice_scrim"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:background="@color/voice_scrim"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <com.matt.blurTab.VoiceWaveformView
+            android:id="@+id/voice_waveform"
+            android:layout_width="170dp"
+            android:layout_height="80dp"
+            app:voiceBarCount="28"
+            app:voiceBarGap="1.95dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.5825" />
+
+        <TextView
+            android:id="@+id/voice_release_hint"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text="@string/voice_release_to_send"
+            android:textColor="@color/voice_overlay_hint"
+            android:textSize="14sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/voice_waveform" />
+
+        <View
+            android:id="@+id/voice_panel"
+            android:layout_width="0dp"
+            android:layout_height="110dp"
+            android:background="@drawable/bg_voice_panel"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+
+        <LinearLayout
+            android:id="@+id/voice_controls"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            android:layout_marginBottom="14dp"
+            android:orientation="horizontal"
+            app:layout_constraintBottom_toTopOf="@id/voice_panel"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent">
+
+            <TextView
+                android:id="@+id/voice_cancel_target"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_voice_control"
+                android:gravity="center"
+                android:text="@string/voice_cancel"
+                android:textColor="@color/voice_overlay_text"
+                android:textSize="15sp" />
+
+            <TextView
+                android:id="@+id/voice_to_text_target"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginStart="6dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_voice_control"
+                android:gravity="center"
+                android:text="@string/voice_to_text"
+                android:textColor="@color/voice_overlay_text"
+                android:textSize="15sp" />
+        </LinearLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</FrameLayout>

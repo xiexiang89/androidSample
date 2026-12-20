@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="screen_background">#FFF5F7F9</color>
+    <!-- COLMO: App 设备卡片底色 business_home_device_card_bg_color -->
+    <color name="card_background">#993D3F45</color>
+    <color name="card_stroke">#1AFFFFFF</color>
+    <color name="text_primary">#FF111820</color>
+    <color name="text_secondary">#FF71808F</color>
+    <color name="tab_selected">#FF07C160</color>
+    <color name="tab_unselected">#FF8C8C8C</color>
+    <color name="badge_red">#FFFF4D67</color>
+    <!-- WeChat 8.0.80 voice overlay -->
+    <color name="voice_chat_bg">#FFF2F2F2</color>
+    <color name="voice_bubble">#FF05A3F2</color>
+    <color name="voice_wave">#FFFFFFFF</color>
+    <color name="voice_cancel_bubble">#FFFF5A4E</color>
+    <color name="voice_cancel_wave">#FF8B1A17</color>
+    <color name="voice_panel">#FF9A9A9A</color>
+    <color name="voice_control_bg">#FF4A4A4A</color>
+    <color name="voice_overlay_text">#FFF2F2F2</color>
+    <color name="voice_overlay_hint">#FFC8C8C8</color>
+    <color name="voice_chat_text">#FF111111</color>
+    <color name="voice_chat_secondary">#FF666666</color>
+    <color name="voice_chat_badge">#FFE4E4E4</color>
+    <color name="voice_input_bg">#FFF7F7F7</color>
+    <color name="voice_input_divider">#FFE3E3E3</color>
+    <color name="voice_scrim">#C2000000</color>
+    <color name="window_glass_background">#55343D49</color>
+</resources>

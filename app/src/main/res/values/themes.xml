@@ -1,0 +1,51 @@
+<resources>
+    <style name="Base.Theme.BlurBottomTabBar" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/tab_selected</item>
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowActionModeOverlay">true</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowNoTitle">true</item>
+    </style>
+
+    <style name="Theme.BlurBottomTabBar" parent="Base.Theme.BlurBottomTabBar" />
+
+    <style name="Theme.BlurBottomTabBar.Voice" parent="Theme.BlurBottomTabBar">
+        <item name="android:windowBackground">@color/voice_chat_bg</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+
+    <style name="Theme.BlurBottomTabBar.WindowGlass" parent="Theme.BlurBottomTabBar">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@color/window_glass_background</item>
+        <item name="android:backgroundDimEnabled">false</item>
+        <item name="android:backgroundDimAmount">0.0</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+
+    <style name="BottomTabItem">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:background">?attr/selectableItemBackgroundBorderless</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:gravity">center</item>
+        <item name="android:orientation">vertical</item>
+    </style>
+
+    <style name="BottomTabIcon">
+        <item name="android:layout_width">26dp</item>
+        <item name="android:layout_height">26dp</item>
+        <item name="android:tint">@color/tab_unselected</item>
+    </style>
+
+    <style name="BottomTabLabel">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">2dp</item>
+        <item name="android:textColor">@color/tab_unselected</item>
+        <item name="android:textSize">11sp</item>
+    </style>
+</resources>
